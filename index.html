@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Message For You</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background: linear-gradient(135deg, #ff6a88, #ff99ac);
+  color: white;
+  text-align: center;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 650px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 12px 28px;
+  margin: 10px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.yes {
+  background-color: white;
+  color: #ff4e50;
+}
+
+.no {
+  background-color: #333;
+  color: white;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.hidden {
+  display: none;
+}
+
+.heart {
+  font-size: 70px;
+  animation: pop 0.6s ease forwards;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1.2); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+  <h1>
+    Salwa has a message for you 💌<br><br>
+    To accept, your name must be:<br>
+    The sweetest, pretty-eyed,<br>
+    cutest smile, simpiest goofy boy ever.<br><br>
+    Is that your name?
+  </h1>
+  <button class="yes" onclick="goToPage2()">Yes</button>
+  <button class="yes" onclick="goToPage2()">Yes</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container hidden" id="page2">
+  <h1>Will you be my Valentine?</h1>
+  <button class="yes" onclick="showPrize()">Yes</button>
+  <button class="no" onclick="moveNo(this)">No</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="container hidden" id="page3">
+  <div class="heart">❤️</div>
+  <h2>Here’s your present 🎁</h2>
+  <p>
+    <a href="https://heyzine.com/flip-book/58c7e65b88.html" 
+       target="_blank" 
+       style="color:white; font-weight:bold; font-size:18px;">
+       Click here to open your gift 💌
+    </a>
+  </p>
+  <p>I love you ❤️</p>
+</div>
+
+<script>
+function goToPage2() {
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+}
+
+function showPrize() {
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page3").classList.remove("hidden");
+}
+
+function moveNo(button) {
+  button.style.position = "absolute";
+  button.style.top = Math.random() * window.innerHeight + "px";
+  button.style.left = Math.random() * window.innerWidth + "px";
+}
+</script>
+
+</body>
+</html>
